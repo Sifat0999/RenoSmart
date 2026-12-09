@@ -3,11 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>RenoSmart - Intelligent Home Renovation Cost Estimation System</title>
+    <title>RenoSmart | Intelligent Home Renovation Cost Estimation System</title>
     <style>
         :root {
             --primary-green: #1f4e3d;
-            --primary-dark: #16382c;
+            --primary-dark: #15372b;
             --button-green: #98d4b2;
             --accent-sage: #d6eee0;
             --nav-sage: #e8f1ec;
@@ -37,7 +37,67 @@
             flex-direction: column;
         }
 
-        /* Header Bar */
+        /* Top Global Site Navbar */
+        .site-navbar {
+            background-color: var(--primary-dark);
+            color: var(--white);
+            padding: 10px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        .site-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+            font-size: 16px;
+        }
+
+        .badge-course {
+            background-color: var(--button-green);
+            color: #000000;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 4px;
+        }
+
+        .site-nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .site-nav-btn {
+            background: transparent;
+            color: #e3efe8;
+            border: 1px solid transparent;
+            padding: 6px 12px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            border-radius: 4px;
+            text-decoration: none;
+        }
+
+        .site-nav-btn:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: var(--white);
+        }
+
+        .site-nav-btn.active {
+            background-color: var(--button-green);
+            color: #000000;
+            font-weight: 700;
+        }
+
+        /* Application Header Bar */
         .app-header {
             background-color: var(--primary-green);
             color: var(--white);
@@ -47,13 +107,6 @@
             align-items: center;
             flex-wrap: wrap;
             gap: 12px;
-            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
-        }
-
-        .app-header-left {
-            display: flex;
-            align-items: center;
-            gap: 10px;
         }
 
         .app-header h1 {
@@ -61,16 +114,7 @@
             font-weight: 700;
         }
 
-        .badge-course {
-            background-color: var(--button-green);
-            color: #000000;
-            font-size: 11px;
-            font-weight: 700;
-            padding: 3px 8px;
-            border-radius: 4px;
-        }
-
-        /* Stepper & Sub-navigation */
+        /* Stepper & Role Sub-navigation */
         .sub-nav {
             background-color: var(--nav-sage);
             padding: 10px 24px;
@@ -107,20 +151,20 @@
             padding: 22px 24px;
         }
 
-        /* Login Page */
+        /* Login & Registration Card */
         .login-wrapper {
             flex: 1;
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 24px;
+            padding: 28px 18px;
         }
 
         .login-card {
             background: var(--white);
             border: 1px solid var(--border-color);
             width: 100%;
-            max-width: 450px;
+            max-width: 460px;
             box-shadow: 0 4px 16px rgba(0, 0, 0, 0.07);
         }
 
@@ -166,7 +210,7 @@
             margin-top: 8px;
         }
 
-        /* Cards */
+        /* Cards & Grids */
         .card {
             background-color: var(--white);
             border: 1px solid var(--border-color);
@@ -181,7 +225,13 @@
             margin-bottom: 14px;
         }
 
-        /* Buttons: Green BG + Black Font */
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 16px;
+        }
+
+        /* Buttons: Green Background + Black Font */
         .btn {
             font-size: 13px;
             font-weight: 700;
@@ -395,6 +445,24 @@
             padding: 6px 0;
         }
 
+        code {
+            background-color: var(--nav-sage);
+            padding: 2px 5px;
+            border-radius: 3px;
+            font-family: Consolas, monospace;
+            font-size: 12.5px;
+        }
+
+        pre {
+            background-color: #1b2621;
+            color: #e6f2ec;
+            padding: 12px;
+            border-radius: 4px;
+            overflow-x: auto;
+            font-size: 12.5px;
+            margin-top: 8px;
+        }
+
         /* Footer */
         .app-footer {
             padding: 10px 24px;
@@ -425,144 +493,108 @@
 </head>
 <body>
 
-<!-- ==================== SCREEN 1: AUTHENTICATION ==================== -->
-<div id="view-login" class="login-wrapper">
-    <div class="login-card">
+<!-- ==================== GLOBAL WEBSITE NAVIGATION ==================== -->
+<nav class="site-navbar">
+    <div class="site-brand">
+        <span>RenoSmart</span>
+        <span class="badge-course">BAXU 3113 • UTeM</span>
+    </div>
+    <div class="site-nav-links">
+        <button type="button" id="nav-page-app" class="site-nav-btn active" onclick="switchSitePage('app')">Live Web App</button>
+        <button type="button" id="nav-page-about" class="site-nav-btn" onclick="switchSitePage('about')">OOP &amp; System Architecture</button>
+        <button type="button" id="nav-page-team" class="site-nav-btn" onclick="switchSitePage('team')">Desktop Setup &amp; Team</button>
+        <a href="https://github.com/Sifat0999/RenoSmart" target="_blank" rel="noopener" class="btn btn-solid btn-sm" style="text-decoration:none;">GitHub Repository</a>
+    </div>
+</nav>
+
+<!-- ==================== PAGE 1: LIVE INTERACTIVE WEB APP ==================== -->
+<div id="page-app" style="flex: 1; display: flex; flex-direction: column;">
+
+    <!-- SCREEN 1: AUTHENTICATION -->
+    <div id="view-login" class="login-wrapper">
+        <div class="login-card">
+            <div class="app-header">
+                <h1>RenoSmart - Log In</h1>
+                <span style="font-size: 12px; opacity: 0.9;">Live System</span>
+            </div>
+
+            <div class="auth-tabs">
+                <button type="button" id="tab-btn-login" class="auth-tab active" onclick="switchAuthTab('login')">Log In</button>
+                <button type="button" id="tab-btn-register" class="auth-tab" onclick="switchAuthTab('register')">Create Account</button>
+            </div>
+
+            <!-- Login Form -->
+            <form id="login-form" class="login-body" onsubmit="event.preventDefault(); attemptLogin();">
+                <div class="field-pair">
+                    <label for="login-email">Email:</label>
+                    <input type="email" id="login-email" value="home@demo.test" required>
+                </div>
+                <div class="field-pair">
+                    <label for="login-password">Password:</label>
+                    <input type="password" id="login-password" value="123456" required>
+                </div>
+                <div class="field-pair">
+                    <label for="login-role">Role:</label>
+                    <select id="login-role" onchange="handleRolePreset()">
+                        <option value="HOMEOWNER">Homeowner</option>
+                        <option value="CONTRACTOR">Contractor</option>
+                    </select>
+                </div>
+                <div id="login-status" style="min-height: 18px; font-size: 13px; color: #b9382c; font-weight: 600;"></div>
+                <button type="submit" class="btn btn-solid btn-full">Log In</button>
+
+                <div class="quick-demo-box">
+                    <strong>One-Click Demo Login:</strong>
+                    <div class="quick-demo-actions">
+                        <button type="button" class="btn btn-primary btn-sm" onclick="quickDemoLogin('HOMEOWNER')">Demo Homeowner</button>
+                        <button type="button" class="btn btn-primary btn-sm" onclick="quickDemoLogin('CONTRACTOR')">Demo Contractor</button>
+                    </div>
+                </div>
+            </form>
+
+            <!-- Register Form -->
+            <form id="register-form" class="login-body hidden" onsubmit="event.preventDefault(); attemptRegister();">
+                <div class="field-pair">
+                    <label for="reg-name">Full Name:</label>
+                    <input type="text" id="reg-name" placeholder="e.g. Ahmad Daniel" required>
+                </div>
+                <div class="field-pair">
+                    <label for="reg-email">Email:</label>
+                    <input type="email" id="reg-email" placeholder="user@example.com" required>
+                </div>
+                <div class="field-pair">
+                    <label for="reg-password">Password:</label>
+                    <input type="password" id="reg-password" placeholder="Minimum 4 characters" required>
+                </div>
+                <div class="field-pair">
+                    <label for="reg-role">Account Role:</label>
+                    <select id="reg-role">
+                        <option value="HOMEOWNER">Homeowner</option>
+                        <option value="CONTRACTOR">Contractor</option>
+                    </select>
+                </div>
+                <div id="reg-status" style="min-height: 18px; font-size: 13px; color: #b9382c; font-weight: 600;"></div>
+                <button type="submit" class="btn btn-solid btn-full">Register &amp; Log In</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- HOMEOWNER WORKFLOW -->
+    <div id="view-homeowner" class="hidden" style="flex: 1; display: flex; flex-direction: column;">
         <div class="app-header">
-            <div class="app-header-left">
-                <h1>RenoSmart</h1>
-                <span class="badge-course">BAXU 3113</span>
-            </div>
-            <span style="font-size: 12px; opacity: 0.9;">Cost Estimation System</span>
-        </div>
-
-        <div class="auth-tabs">
-            <button type="button" id="tab-btn-login" class="auth-tab active" onclick="switchAuthTab('login')">Log In</button>
-            <button type="button" id="tab-btn-register" class="auth-tab" onclick="switchAuthTab('register')">Create Account</button>
-        </div>
-
-        <!-- Login Form -->
-        <form id="login-form" class="login-body" onsubmit="event.preventDefault(); attemptLogin();">
-            <div class="field-pair">
-                <label for="login-email">Email:</label>
-                <input type="email" id="login-email" value="home@demo.test" required>
-            </div>
-            <div class="field-pair">
-                <label for="login-password">Password:</label>
-                <input type="password" id="login-password" value="123456" required>
-            </div>
-            <div class="field-pair">
-                <label for="login-role">Role:</label>
-                <select id="login-role" onchange="handleRolePreset()">
-                    <option value="HOMEOWNER">Homeowner</option>
-                    <option value="CONTRACTOR">Contractor</option>
-                </select>
-            </div>
-            <div id="login-status" style="min-height: 18px; font-size: 13px; color: #b9382c; font-weight: 600;"></div>
-            <button type="submit" class="btn btn-solid btn-full">Log In</button>
-
-            <div class="quick-demo-box">
-                <strong>One-Click Demo Access:</strong>
-                <div class="quick-demo-actions">
-                    <button type="button" class="btn btn-primary btn-sm" onclick="quickDemoLogin('HOMEOWNER')">Demo Homeowner</button>
-                    <button type="button" class="btn btn-primary btn-sm" onclick="quickDemoLogin('CONTRACTOR')">Demo Contractor</button>
-                </div>
-            </div>
-        </form>
-
-        <!-- Register Form -->
-        <form id="register-form" class="login-body hidden" onsubmit="event.preventDefault(); attemptRegister();">
-            <div class="field-pair">
-                <label for="reg-name">Full Name:</label>
-                <input type="text" id="reg-name" placeholder="e.g. Ahmad Daniel" required>
-            </div>
-            <div class="field-pair">
-                <label for="reg-email">Email:</label>
-                <input type="email" id="reg-email" placeholder="user@example.com" required>
-            </div>
-            <div class="field-pair">
-                <label for="reg-password">Password:</label>
-                <input type="password" id="reg-password" placeholder="Minimum 4 characters" required>
-            </div>
-            <div class="field-pair">
-                <label for="reg-role">Account Role:</label>
-                <select id="reg-role">
-                    <option value="HOMEOWNER">Homeowner</option>
-                    <option value="CONTRACTOR">Contractor</option>
-                </select>
-            </div>
-            <div id="reg-status" style="min-height: 18px; font-size: 13px; color: #b9382c; font-weight: 600;"></div>
-            <button type="submit" class="btn btn-solid btn-full">Register &amp; Log In</button>
-        </form>
-    </div>
-</div>
-
-<!-- ==================== HOMEOWNER WORKFLOW ==================== -->
-<div id="view-homeowner" class="hidden" style="flex: 1; display: flex; flex-direction: column;">
-    <div class="app-header">
-        <div class="app-header-left">
             <h1 id="ho-header-title">RenoSmart - Homeowner Projects (Demo Homeowner)</h1>
-        </div>
-        <button type="button" class="btn btn-primary" onclick="logout()">Log Out</button>
-    </div>
-
-    <div class="sub-nav">
-        <span id="ho-pill-projects" class="step-pill active">1. My Projects</span>
-        <span id="ho-pill-room" class="step-pill">2. Room &amp; Service</span>
-        <span id="ho-pill-estimate" class="step-pill">3. Cost Estimate &amp; Charts</span>
-        <span id="ho-pill-recommendations" class="step-pill">4. Recommendations</span>
-        <span id="ho-pill-quotation" class="step-pill">5. Quotation &amp; PDF</span>
-    </div>
-
-    <div class="workspace">
-        <!-- SCREEN 2: MY PROJECTS -->
-        <div id="ho-step-projects">
-            <div class="card">
-                <div class="form-row-inline">
-                    <label for="ho-new-proj-name">New Project Name:</label>
-                    <input type="text" id="ho-new-proj-name" style="width: 190px;" placeholder="e.g. Master Bedroom">
-                    <label for="ho-new-proj-budget">Target Budget (RM):</label>
-                    <input type="number" id="ho-new-proj-budget" style="width: 120px;" placeholder="500.00" step="10">
-                    <button type="button" class="btn btn-primary" onclick="hoCreateProject()">+ Create Project</button>
-                </div>
-            </div>
-
-            <div class="card">
-                <div class="card-title">My Projects (Select a project and click Open Project)</div>
-                <div class="table-wrap">
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>ID</th>
-                                <th>Project Name</th>
-                                <th>Budget (RM)</th>
-                                <th>Status</th>
-                            </tr>
-                        </thead>
-                        <tbody id="ho-projects-tbody"></tbody>
-                    </table>
-                </div>
-                <button type="button" class="btn btn-solid btn-full" onclick="hoOpenProject()">Open Project</button>
-            </div>
-
-            <div class="card">
-                <div class="card-title">My Saved Quotations</div>
-                <div class="table-wrap">
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>Quote ID</th>
-                                <th>Project</th>
-                                <th>Material (RM)</th>
-                                <th>Labour (RM)</th>
-                                <th>Grand Total (RM)</th>
-                            </tr>
-                        </thead>
-                        <tbody id="ho-saved-quotes-tbody"></tbody>
-                    </table>
-                </div>
-            </div>
+            <button type="button" class="btn btn-primary" onclick="logout()">Log Out</button>
         </div>
 
-        <!-- SCREEN 3: ROOM & SERVICE -->
-        <div id="ho-step-
+        <div class="sub-nav">
+            <span id="ho-pill-projects" class="step-pill active">1. My Projects</span>
+            <span id="ho-pill-room" class="step-pill">2. Room &amp; Service</span>
+            <span id="ho-pill-estimate" class="step-pill">3. Cost Estimate &amp; Charts</span>
+            <span id="ho-pill-recommendations" class="step-pill">4. Recommendations</span>
+            <span id="ho-pill-quotation" class="step-pill">5. Quotation &amp; PDF</span>
+        </div>
+
+        <div class="workspace">
+            <!-- SCREEN 2: MY PROJECTS -->
+            <div id="ho-step-projects">
+                <div class="card">
