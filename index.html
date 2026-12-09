@@ -3,21 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>RenoSmart | Intelligent Home Renovation Cost Estimation System</title>
+    <title>RenoSmart - Intelligent Home Renovation Cost Estimation System</title>
     <style>
         :root {
             --primary-green: #1f4e3d;
-            --primary-dark: #16382c;
             --button-green: #98d4b2;
-            --accent-sage: #e8f1ec;
+            --accent-sage: #d6eee0;
+            --nav-sage: #e8f1ec;
             --bg-light: #f6f9f7;
             --border-color: #c4d3cb;
             --text-dark: #1c2621;
-            --text-muted: #4b5e54;
             --danger-red: #b9382c;
-            --danger-bg: #fdecea;
             --success-green: #22784a;
-            --success-bg: #e7f6ee;
             --white: #ffffff;
         }
 
@@ -25,450 +22,973 @@
             box-sizing: border-box;
             margin: 0;
             padding: 0;
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
         }
 
         body {
-            font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
             background-color: var(--bg-light);
             color: var(--text-dark);
-            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
         }
 
-        /* Navigation */
-        nav {
+        /* Header Bar (Matches UiTheme.createHeaderBar) */
+        .app-header {
             background-color: var(--primary-green);
             color: var(--white);
-            padding: 1rem 5%;
+            padding: 14px 22px;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+            gap: 12px;
         }
 
-        .brand {
-            font-size: 1.35rem;
+        .app-header h1 {
+            font-size: 18px;
             font-weight: 700;
-            letter-spacing: 0.3px;
-            display: flex;
-            align-items: center;
-            gap: 0.6rem;
         }
 
-        .brand-badge {
-            background-color: var(--button-green);
-            color: #000000;
-            font-size: 0.75rem;
-            font-weight: 700;
-            padding: 0.2rem 0.55rem;
-            border-radius: 4px;
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 1.5rem;
-            align-items: center;
-        }
-
-        .nav-links a {
-            color: var(--white);
-            text-decoration: none;
-            font-size: 0.95rem;
-            font-weight: 500;
-            opacity: 0.92;
-        }
-
-        .nav-links a:hover {
-            opacity: 1;
-            text-decoration: underline;
-        }
-
-        .btn-github {
-            background-color: var(--button-green);
-            color: #000000 !important;
-            padding: 0.45rem 1rem;
-            border-radius: 6px;
-            font-weight: 700 !important;
-            text-decoration: none !important;
-            border: 1px solid var(--primary-dark);
-        }
-
-        /* Hero Section */
-        header {
-            background: linear-gradient(135deg, var(--primary-green) 0%, var(--primary-dark) 100%);
-            color: var(--white);
-            padding: 4rem 5% 3.5rem;
-            text-align: center;
-        }
-
-        header h1 {
-            font-size: 2.4rem;
-            margin-bottom: 0.85rem;
-            max-width: 820px;
-            margin-inline: auto;
-        }
-
-        header p {
-            font-size: 1.1rem;
-            max-width: 720px;
-            margin-inline: auto;
-            color: #dcebe3;
-            margin-bottom: 1.75rem;
-        }
-
-        .hero-meta {
+        /* Sub-navigation for Contractor */
+        .contractor-nav {
+            background-color: var(--nav-sage);
+            padding: 8px 20px;
             display: flex;
             flex-wrap: wrap;
-            justify-content: center;
-            gap: 0.75rem;
-            margin-bottom: 1.75rem;
+            gap: 10px;
+            border-bottom: 1px solid var(--border-color);
         }
 
-        .pill {
-            background-color: rgba(255, 255, 255, 0.12);
-            border: 1px solid rgba(255, 255, 255, 0.25);
-            padding: 0.35rem 0.9rem;
-            border-radius: 999px;
-            font-size: 0.88rem;
-        }
-
-        .hero-actions {
-            display: flex;
-            justify-content: center;
-            gap: 1rem;
-            flex-wrap: wrap;
-        }
-
-        .btn-primary, .btn-secondary {
-            padding: 0.7rem 1.4rem;
-            border-radius: 6px;
-            font-weight: 700;
-            font-size: 0.95rem;
-            text-decoration: none;
-            cursor: pointer;
-            border: 1px solid var(--primary-dark);
-            display: inline-block;
-        }
-
-        .btn-primary {
-            background-color: var(--button-green);
-            color: #000000;
-        }
-
-        .btn-secondary {
-            background-color: var(--accent-sage);
-            color: #000000;
-        }
-
-        /* Main Container */
-        main {
-            max-width: 1120px;
+        /* Main Workspace */
+        .workspace {
+            flex: 1;
+            max-width: 1060px;
+            width: 100%;
             margin: 0 auto;
-            padding: 2.5rem 5%;
+            padding: 20px 22px;
         }
 
-        section {
-            margin-bottom: 3rem;
+        /* Login Center Wrapper */
+        .login-wrapper {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
         }
 
-        h2.section-title {
-            font-size: 1.55rem;
-            color: var(--primary-green);
-            margin-bottom: 0.4rem;
-            border-left: 5px solid var(--primary-green);
-            padding-left: 0.75rem;
+        .login-card {
+            background: var(--white);
+            border: 1px solid var(--border-color);
+            width: 100%;
+            max-width: 430px;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
         }
 
-        p.section-subtitle {
-            color: var(--text-muted);
-            margin-bottom: 1.5rem;
+        .login-body {
+            padding: 20px 22px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
         }
 
-        /* Cards & Grids */
-        .grid-3 {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-            gap: 1.25rem;
-        }
-
-        .grid-2 {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
-            gap: 1.5rem;
-        }
-
+        /* Cards (Matches UiTheme.createCardPanel) */
         .card {
             background-color: var(--white);
             border: 1px solid var(--border-color);
-            border-radius: 8px;
-            padding: 1.4rem;
-            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+            padding: 18px 20px;
+            margin-bottom: 16px;
         }
 
-        .card h3 {
-            color: var(--primary-green);
-            margin-bottom: 0.6rem;
-            font-size: 1.12rem;
+        .card-title {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 14px;
         }
 
-        /* Interactive Estimator Simulator */
-        .sim-grid {
-            display: grid;
-            grid-template-columns: 1.1fr 1fr;
-            gap: 1.5rem;
+        /* Buttons (Green BG + Black Font matching UiTheme) */
+        .btn {
+            font-size: 13px;
+            font-weight: 700;
+            color: #000000;
+            border: 1px solid var(--primary-green);
+            padding: 8px 16px;
+            cursor: pointer;
+            transition: filter 0.15s ease;
         }
 
-        @media (max-width: 820px) {
-            .sim-grid {
-                grid-template-columns: 1fr;
-            }
-            .nav-links a:not(.btn-github) {
-                display: none;
-            }
+        .btn:hover {
+            filter: brightness(0.95);
         }
 
-        .form-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 0.9rem;
+        .btn-primary {
+            background-color: var(--accent-sage);
         }
 
-        .form-group {
+        .btn-solid {
+            background-color: var(--button-green);
+        }
+
+        .btn-full {
+            width: 100%;
+            padding: 10px 16px;
+        }
+
+        /* Forms */
+        .form-row-inline {
             display: flex;
-            flex-direction: column;
-            gap: 0.3rem;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px;
         }
 
-        .form-group.full {
-            grid-column: 1 / -1;
+        .form-grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px 22px;
+        }
+
+        .field-pair {
+            display: grid;
+            grid-template-columns: 145px 1fr;
+            align-items: center;
+            gap: 8px;
         }
 
         label {
-            font-size: 0.86rem;
-            font-weight: 600;
+            font-size: 13px;
             color: var(--text-dark);
         }
 
         input, select {
-            padding: 0.55rem 0.7rem;
+            font-size: 13px;
+            padding: 6px 9px;
             border: 1px solid var(--border-color);
-            border-radius: 5px;
-            font-size: 0.94rem;
             background-color: var(--white);
             color: var(--text-dark);
+            width: 100%;
         }
 
         input:disabled {
             background-color: #eef2f0;
-            color: #7b8c83;
+            color: #7c8b83;
         }
 
-        .metric-row {
+        .inline-split {
             display: flex;
-            justify-content: space-between;
-            padding: 0.55rem 0;
-            border-bottom: 1px solid #edf2ef;
-            font-size: 0.95rem;
-        }
-
-        .metric-row.total {
-            font-size: 1.15rem;
-            font-weight: 700;
-            color: var(--primary-green);
-            border-bottom: none;
-            padding-top: 0.8rem;
-        }
-
-        .status-banner {
-            margin-top: 0.85rem;
-            padding: 0.75rem 1rem;
-            border-radius: 6px;
-            font-weight: 700;
-            font-size: 0.92rem;
-        }
-
-        .status-over {
-            background-color: var(--danger-bg);
-            color: var(--danger-red);
-            border: 1px solid #f2c4bf;
-        }
-
-        .status-ok {
-            background-color: var(--success-bg);
-            color: var(--success-green);
-            border: 1px solid #bce3cd;
-        }
-
-        .rec-box {
-            margin-top: 1.1rem;
-            background-color: var(--accent-sage);
-            border: 1px solid var(--border-color);
-            border-radius: 6px;
-            padding: 0.9rem;
-        }
-
-        .rec-box h4 {
-            font-size: 0.95rem;
-            color: var(--primary-green);
-            margin-bottom: 0.5rem;
-        }
-
-        .rec-item {
-            background: var(--white);
-            border: 1px solid var(--border-color);
-            border-radius: 5px;
-            padding: 0.6rem 0.8rem;
-            margin-top: 0.5rem;
-            display: flex;
-            justify-content: space-between;
             align-items: center;
-            gap: 0.75rem;
-            font-size: 0.88rem;
-        }
-
-        .btn-apply {
-            background-color: var(--button-green);
-            color: #000000;
-            border: 1px solid var(--primary-green);
-            border-radius: 4px;
-            padding: 0.35rem 0.75rem;
-            font-weight: 700;
-            cursor: pointer;
-            white-space: nowrap;
+            gap: 6px;
         }
 
         /* Tables */
+        .table-wrap {
+            overflow-x: auto;
+            border: 1px solid var(--border-color);
+            margin-bottom: 14px;
+        }
+
         table {
             width: 100%;
             border-collapse: collapse;
-            background: var(--white);
-            border: 1px solid var(--border-color);
-            border-radius: 8px;
-            overflow: hidden;
-            font-size: 0.93rem;
+            font-size: 13px;
         }
 
         th {
-            background-color: var(--primary-green);
-            color: var(--white);
+            background-color: #eef4f0;
+            color: var(--text-dark);
+            font-weight: 700;
             text-align: left;
-            padding: 0.75rem 1rem;
+            padding: 8px 10px;
+            border-bottom: 1px solid var(--border-color);
         }
 
         td {
-            padding: 0.7rem 1rem;
+            padding: 8px 10px;
             border-bottom: 1px solid #e6ede9;
+            cursor: pointer;
         }
 
-        tr:last-child td {
-            border-bottom: none;
+        tr.selected-row {
+            background-color: #cfe8da !important;
+            font-weight: 600;
         }
 
-        code {
-            background-color: var(--accent-sage);
-            padding: 0.15rem 0.4rem;
-            border-radius: 4px;
-            font-family: Consolas, monospace;
-            font-size: 0.88rem;
+        tr:hover:not(.selected-row) {
+            background-color: #f4f8f6;
         }
 
-        pre {
-            background-color: #1b2621;
-            color: #e6f2ec;
-            padding: 1rem;
-            border-radius: 6px;
-            overflow-x: auto;
-            font-size: 0.88rem;
-            margin-top: 0.6rem;
+        /* Metrics & Status */
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px 20px;
+            font-size: 13.5px;
         }
 
-        footer {
-            background-color: var(--primary-dark);
-            color: #cfe0d7;
-            text-align: center;
-            padding: 1.75rem 5%;
-            font-size: 0.9rem;
+        .metric-highlight {
+            font-size: 15px;
+            font-weight: 700;
+        }
+
+        .text-danger {
+            color: var(--danger-red);
+            font-weight: 700;
+        }
+
+        .text-success {
+            color: var(--success-green);
+            font-weight: 700;
+        }
+
+        /* Charts Grid (JFreeChart Equivalents) */
+        .charts-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+            margin-bottom: 16px;
+        }
+
+        .chart-card {
+            background: var(--white);
+            border: 1px solid var(--border-color);
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .chart-card h4 {
+            font-size: 14px;
+            margin-bottom: 8px;
+            color: var(--text-dark);
+        }
+
+        /* KPI Cards */
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+
+        .kpi-value {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--primary-green);
+            margin-top: 6px;
+        }
+
+        /* Action Bar */
+        .actions-right {
+            display: flex;
+            justify-content: flex-end;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 12px;
+        }
+
+        .quotation-details {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            font-size: 13.5px;
+            padding: 6px 0;
+        }
+
+        /* Footer & Toast */
+        .app-footer {
+            padding: 10px 22px;
+            font-size: 12px;
+            color: #4f6158;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid var(--border-color);
+            background: var(--white);
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        @media (max-width: 780px) {
+            .form-grid-2, .charts-grid, .kpi-grid, .metrics-grid {
+                grid-template-columns: 1fr;
+            }
+            .field-pair {
+                grid-template-columns: 1fr;
+            }
         }
     </style>
 </head>
 <body>
 
-<nav>
-    <div class="brand">
-        <span>RenoSmart</span>
-        <span class="brand-badge">BAXU 3113</span>
+<!-- ==================== SCREEN 1: LOGIN ==================== -->
+<div id="view-login" class="login-wrapper">
+    <div class="login-card">
+        <div class="app-header">
+            <h1>RenoSmart - Log In</h1>
+        </div>
+        <div class="login-body">
+            <div class="field-pair">
+                <label for="login-email">Email:</label>
+                <input type="email" id="login-email" value="home@demo.test">
+            </div>
+            <div class="field-pair">
+                <label for="login-password">Password:</label>
+                <input type="password" id="login-password" value="123456">
+            </div>
+            <div class="field-pair">
+                <label for="login-role">Role:</label>
+                <select id="login-role" onchange="handleRolePreset()">
+                    <option value="HOMEOWNER">Homeowner</option>
+                    <option value="CONTRACTOR">Contractor</option>
+                </select>
+            </div>
+            <div id="login-status" class="text-danger" style="min-height: 18px; font-size: 13px;"></div>
+            <button class="btn btn-solid btn-full" onclick="attemptLogin()">Log In</button>
+        </div>
     </div>
-    <div class="nav-links">
-        <a href="#simulator">Live Cost Simulator</a>
-        <a href="#architecture">OOP &amp; MVC Architecture</a>
-        <a href="#setup">Setup &amp; Demo</a>
-        <a href="#team">Team S2G1</a>
-        <a href="https://github.com/Sifat0999/RenoSmart" target="_blank" rel="noopener" class="btn-github">GitHub Repo</a>
-    </div>
-</nav>
+</div>
 
-<header>
-    <h1>Intelligent Home Renovation Cost Estimation &amp; Recommendation System</h1>
-    <p>A Java 21 desktop application built with Swing, MySQL, JFreeChart, and Apache PDFBox that computes surface areas, material quantities, and labour costs while recommending budget-friendly alternatives.</p>
-    <div class="hero-meta">
-        <span class="pill">Java 21 &amp; Java Swing</span>
-        <span class="pill">MVC + OOP Polymorphism</span>
-        <span class="pill">MySQL 8 (8-Table Schema)</span>
-        <span class="pill">JFreeChart &amp; Apache PDFBox</span>
+<!-- ==================== HOMEOWNER WORKFLOW ==================== -->
+<div id="view-homeowner" class="hidden" style="flex: 1; display: flex; flex-direction: column;">
+    <div class="app-header">
+        <h1 id="ho-header-title">RenoSmart - Homeowner Projects (Demo Homeowner)</h1>
+        <button class="btn btn-primary" onclick="logout()">Log Out</button>
     </div>
-    <div class="hero-actions">
-        <a href="#simulator" class="btn-primary">Try Interactive Cost Calculator</a>
-        <a href="https://github.com/Sifat0999/RenoSmart" target="_blank" rel="noopener" class="btn-secondary">View Source Code</a>
-    </div>
-</header>
 
-<main>
-    <!-- Interactive Simulator -->
-    <section id="simulator">
-        <h2 class="section-title">Interactive Estimation &amp; Recommendation Simulator</h2>
-        <p class="section-subtitle">Test the exact polymorphic calculation rules implemented in <code>PaintingService</code>, <code>TilingService</code>, and <code>RecommendationService</code> directly in your browser.</p>
-
-        <div class="sim-grid">
+    <div class="workspace">
+        <!-- SCREEN 2: MY PROJECTS -->
+        <div id="ho-step-projects">
             <div class="card">
-                <h3>1. Room &amp; Service Inputs</h3>
-                <div class="form-grid" style="margin-top: 0.9rem;">
-                    <div class="form-group">
-                        <label for="serviceType">Service Type</label>
-                        <select id="serviceType" onchange="onServiceChange()">
-                            <option value="PAINTING">Wall Painting (RM 4.00/m² labour)</option>
-                            <option value="TILING">Floor Tiling (RM 12.00/m² labour)</option>
+                <div class="form-row-inline">
+                    <label for="ho-new-proj-name" style="width:auto;">New Project Name:</label>
+                    <input type="text" id="ho-new-proj-name" style="width: 190px;" placeholder="e.g. Master Bedroom">
+                    <label for="ho-new-proj-budget" style="width:auto;">Target Budget (RM):</label>
+                    <input type="number" id="ho-new-proj-budget" style="width: 120px;" placeholder="500.00" step="10">
+                    <button class="btn btn-primary" onclick="hoCreateProject()">+ Create Project</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">2. My Projects (Select a project and click Open Project)</div>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Project Name</th>
+                                <th>Budget (RM)</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="ho-projects-tbody"></tbody>
+                    </table>
+                </div>
+                <button class="btn btn-solid btn-full" onclick="hoOpenProject()">Open Project</button>
+            </div>
+        </div>
+
+        <!-- SCREEN 3: ROOM & SERVICE -->
+        <div id="ho-step-room" class="hidden">
+            <div class="card">
+                <div class="card-title">3. Room &amp; Service Specifications</div>
+                <div class="form-grid-2">
+                    <div class="field-pair">
+                        <label for="ho-length">Length (m):</label>
+                        <input type="number" id="ho-length" value="5.0" step="0.1">
+                    </div>
+                    <div class="field-pair">
+                        <label for="ho-width">Width (m):</label>
+                        <input type="number" id="ho-width" value="4.0" step="0.1">
+                    </div>
+                    <div class="field-pair">
+                        <label for="ho-height">Height (m):</label>
+                        <input type="number" id="ho-height" value="3.0" step="0.1">
+                    </div>
+                    <div class="field-pair">
+                        <label for="ho-coats">Number of Coats:</label>
+                        <input type="number" id="ho-coats" value="2" step="1">
+                    </div>
+                    <div class="field-pair">
+                        <label for="ho-door">Door Area (m2):</label>
+                        <input type="number" id="ho-door" value="0.0" step="0.1">
+                    </div>
+                    <div class="field-pair">
+                        <label for="ho-window">Window Area (m2):</label>
+                        <input type="number" id="ho-window" value="0.0" step="0.1">
+                    </div>
+                    <div class="field-pair">
+                        <label for="ho-service">Service Type:</label>
+                        <select id="ho-service" onchange="hoOnServiceChange()">
+                            <option value="PAINTING">Wall painting</option>
+                            <option value="TILING">Floor tiling</option>
                         </select>
                     </div>
-                    <div class="form-group">
-                        <label for="budget">Target Budget (RM)</label>
-                        <input type="number" id="budget" value="450" min="1" step="10" oninput="recalculate()">
+                    <div class="field-pair">
+                        <label for="ho-material">Material:</label>
+                        <select id="ho-material"></select>
                     </div>
-                    <div class="form-group">
-                        <label for="length">Room Length (m)</label>
-                        <input type="number" id="length" value="5.0" min="0.1" step="0.1" oninput="recalculate()">
+                </div>
+                <div class="actions-right">
+                    <button class="btn btn-primary" onclick="hoShowStep('projects')">&lt; Back to Projects</button>
+                    <button class="btn btn-solid" onclick="hoCalculateEstimate()">Calculate</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- SCREEN 4: COST ESTIMATE & CHARTS -->
+        <div id="ho-step-estimate" class="hidden">
+            <div class="card">
+                <div class="card-title">4. Cost Estimate &amp; Budget Monitoring</div>
+                <div class="metrics-grid">
+                    <div id="ho-est-area">Net Surface Area: 54.00 m2</div>
+                    <div id="ho-est-qty">Required Material: 11 L</div>
+                    <div id="ho-est-mat">Material Cost: RM 275.00</div>
+                    <div id="ho-est-lab">Labour Cost: RM 216.00</div>
+                    <div id="ho-est-total" class="metric-highlight">Total Estimate: RM 491.00</div>
+                    <div id="ho-est-banner" class="text-danger">WARNING: Exceeds budget!</div>
+                </div>
+            </div>
+
+            <div class="charts-grid">
+                <div class="chart-card">
+                    <h4>Material vs. Labour Breakdown</h4>
+                    <canvas id="ho-pie-canvas" width="380" height="220"></canvas>
+                </div>
+                <div class="chart-card">
+                    <h4>Budget vs. Estimated Cost</h4>
+                    <canvas id="ho-bar-canvas" width="380" height="220"></canvas>
+                </div>
+            </div>
+
+            <div class="actions-right">
+                <button class="btn btn-primary" onclick="hoShowStep('room')">&lt; Edit Room &amp; Service</button>
+                <button class="btn btn-primary" onclick="hoFindAlternatives()">Find Alternatives</button>
+                <button class="btn btn-solid" onclick="hoOpenQuotation()">Proceed to Quotation &gt;</button>
+            </div>
+        </div>
+
+        <!-- SCREEN 5: RECOMMENDATIONS -->
+        <div id="ho-step-recommendations" class="hidden">
+            <div class="card">
+                <div class="card-title">5. Budget-Based Material Recommendations</div>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Material Option</th>
+                                <th>Unit Price (RM)</th>
+                                <th>New Total (RM)</th>
+                                <th>Savings (RM)</th>
+                                <th>Budget Left (RM)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="ho-rec-tbody"></tbody>
+                    </table>
+                </div>
+                <div class="actions-right">
+                    <button class="btn btn-primary" onclick="hoShowStep('estimate')">Keep Original Selection</button>
+                    <button class="btn btn-solid" onclick="hoApplyRecommendation()">Apply Option</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- SCREEN 6: QUOTATION & PDF EXPORT -->
+        <div id="ho-step-quotation" class="hidden">
+            <div class="card">
+                <div class="card-title">6. Quotation Summary &amp; PDF Export</div>
+                <div class="quotation-details">
+                    <div id="ho-quote-id" style="font-weight:700;">Quote ID: (Click 'Save Quotation' to generate ID)</div>
+                    <div id="ho-quote-project"></div>
+                    <div id="ho-quote-material"></div>
+                    <div id="ho-quote-total" class="metric-highlight"></div>
+                    <div id="ho-quote-remaining"></div>
+                </div>
+                <div class="actions-right">
+                    <button class="btn btn-primary" onclick="hoShowStep('estimate')">&lt; Back to Estimate</button>
+                    <button class="btn btn-primary" onclick="hoSaveQuotation()">Save Quotation</button>
+                    <button class="btn btn-solid" onclick="hoExportPdf()">Export PDF</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ==================== CONTRACTOR WORKFLOW ==================== -->
+<div id="view-contractor" class="hidden" style="flex: 1; display: flex; flex-direction: column;">
+    <div class="app-header">
+        <h1 id="co-header-title">RenoSmart - Contractor Dashboard (Demo Contractor)</h1>
+        <button class="btn btn-primary" onclick="logout()">Log Out</button>
+    </div>
+
+    <div class="contractor-nav">
+        <button class="btn btn-primary" onclick="coShowTab('dashboard')">Dashboard</button>
+        <button class="btn btn-primary" onclick="coShowTab('custproj')">Customer &amp; Project</button>
+        <button class="btn btn-primary" onclick="coShowTab('rates')">Material &amp; Rates</button>
+        <button class="btn btn-primary" onclick="coShowTab('quotations')">Quotations</button>
+    </div>
+
+    <div class="workspace">
+        <!-- SCREEN 2: CONTRACTOR DASHBOARD -->
+        <div id="co-tab-dashboard">
+            <div class="kpi-grid">
+                <div class="card">
+                    <div class="card-title">Active Projects</div>
+                    <div id="co-kpi-projects" class="kpi-value">0</div>
+                </div>
+                <div class="card">
+                    <div class="card-title">Total Customers</div>
+                    <div id="co-kpi-customers" class="kpi-value">0</div>
+                </div>
+                <div class="card">
+                    <div class="card-title">Saved Quotations</div>
+                    <div id="co-kpi-quotes" class="kpi-value">0</div>
+                </div>
+            </div>
+            <div class="card">
+                <div class="form-row-inline">
+                    <button class="btn btn-solid" onclick="coShowTab('custproj')">Manage Customers &amp; New Estimate</button>
+                    <button class="btn btn-primary" onclick="coShowTab('rates')">Update Material &amp; Labour Rates</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- SCREEN 3: CUSTOMER & PROJECT -->
+        <div id="co-tab-custproj" class="hidden">
+            <div class="card">
+                <div class="form-row-inline">
+                    <label style="width:auto;">New Customer Name:</label>
+                    <input type="text" id="co-cust-name" style="width: 155px;" placeholder="Client Name">
+                    <label style="width:auto;">Phone:</label>
+                    <input type="text" id="co-cust-phone" style="width: 125px;" placeholder="012-3456789">
+                    <label style="width:auto;">Address:</label>
+                    <input type="text" id="co-cust-addr" style="width: 175px;" placeholder="Melaka">
+                    <button class="btn btn-primary" onclick="coAddCustomer()">+ Add Customer</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">Create Customer Project &amp; Room Estimate</div>
+                <div class="form-grid-2">
+                    <div class="field-pair">
+                        <label for="co-select-cust">Select Customer:</label>
+                        <select id="co-select-cust"></select>
                     </div>
-                    <div class="form-group">
-                        <label for="width">Room Width (m)</label>
-                        <input type="number" id="width" value="4.0" min="0.1" step="0.1" oninput="recalculate()">
+                    <div class="field-pair">
+                        <label for="co-proj-name">Project / Room Name:</label>
+                        <input type="text" id="co-proj-name" value="Living room">
                     </div>
-                    <div class="form-group">
-                        <label for="height">Wall Height (m)</label>
-                        <input type="number" id="height" value="3.0" min="0.1" step="0.1" oninput="recalculate()">
+                    <div class="field-pair">
+                        <label for="co-proj-budget">Customer Budget (RM):</label>
+                        <input type="number" id="co-proj-budget" value="450.00" step="10">
                     </div>
-                    <div class="form-group">
-                        <label for="coats">Number of Coats</label>
-                        <input type="number" id="coats" value="2" min="1" max="5" step="1" oninput="recalculate()">
+                    <div class="field-pair">
+                        <label for="co-service">Service Type:</label>
+                        <select id="co-service" onchange="coFilterMaterials()">
+                            <option value="PAINTING">Wall Painting</option>
+                            <option value="TILING">Floor Tiling</option>
+                        </select>
                     </div>
-                    <div class="form-group">
-                        <label for="doorArea">Door Deduction (m²)</label>
-                        <input type="number" id="doorArea" value="0.0" min="0" step="0.5" oninput="recalculate()">
+                    <div class="field-pair">
+                        <label>Length / Width (m):</label>
+                        <div class="inline-split">
+                            <input type="number" id="co-len" value="5.0" step="0.1">
+                            <span>x</span>
+                            <input type="number" id="co-wid" value="4.0" step="0.1">
+                        </div>
                     </div>
-                    <div class="form-group">
-                        <label for="windowArea">Window Deduction (m²)</label>
-                        <input type="number" id="windowArea" value="0.0" min="0" step="0.5" oninput="recalculate()">
+                    <div class="field-pair">
+                        <label>Height (m) / Coats:</label>
+                        <div class="inline-split">
+                            <input type="number" id="co-hgt" value="3.0" step="0.1">
+                            <span>Coats:</span>
+                            <input type="number" id="co-coats" value="2" step="1">
+                        </div>
                     </div>
-                    <div class="form-group full">
-                        <label for="materialSelect">Selected Material</label>
-                        <select id="
+                    <div class="field-pair">
+                        <label for="co-material">Select Material:</label>
+                        <select id="co-material"></select>
+                    </div>
+                    <div class="field-pair">
+                        <label></label>
+                        <button class="btn btn-solid" onclick="coCalculateEstimate()">Open Estimate</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SCREEN 4: MATERIAL & RATES -->
+        <div id="co-tab-rates" class="hidden">
+            <div class="card">
+                <div class="card-title">4. Material Catalog &amp; Labour Rates</div>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Category</th>
+                                <th>Material Name</th>
+                                <th>Unit Price (RM)</th>
+                                <th>Coverage (m2/L)</th>
+                                <th>Tile Area (m2)</th>
+                                <th>Wastage (%)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="co-rates-tbody"></tbody>
+                    </table>
+                </div>
+                <div class="form-row-inline">
+                    <label style="width:auto;">Selected Unit Price (RM):</label>
+                    <input type="number" id="co-edit-price" style="width: 90px;" step="0.1">
+                    <label style="width:auto;">Coverage (m2/L):</label>
+                    <input type="number" id="co-edit-cov" style="width: 85px;" step="0.5">
+                    <label style="width:auto;">Painting Labour/m2:</label>
+                    <input type="number" id="co-edit-paint-lab" style="width: 85px;" step="0.5">
+                    <label style="width:auto;">Tiling Labour/m2:</label>
+                    <input type="number" id="co-edit-tile-lab" style="width: 85px;" step="0.5">
+                    <button class="btn btn-solid" onclick="coSaveRates()">Save Rates</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- SCREEN 5: REVIEW ESTIMATE -->
+        <div id="co-tab-review" class="hidden">
+            <div class="card">
+                <div class="card-title">5. Review Customer Estimate</div>
+                <div class="metrics-grid">
+                    <div id="co-rev-mat"></div>
+                    <div id="co-rev-lab"></div>
+                    <div id="co-rev-total" class="metric-highlight"></div>
+                    <div id="co-rev-left"></div>
+                </div>
+            </div>
+
+            <div class="charts-grid">
+                <div class="chart-card">
+                    <h4>Material vs. Labour Breakdown</h4>
+                    <canvas id="co-pie-canvas" width="380" height="220"></canvas>
+                </div>
+                <div class="chart-card">
+                    <h4>Budget vs. Estimated Cost</h4>
+                    <canvas id="co-bar-canvas" width="380" height="220"></canvas>
+                </div>
+            </div>
+
+            <div class="actions-right">
+                <button class="btn btn-primary" onclick="coApplyBestAlternative()">Apply Best Budget Alternative</button>
+                <button class="btn btn-solid" onclick="coSaveQuotation()">Save Quotation</button>
+            </div>
+        </div>
+
+        <!-- SCREEN 6: SAVED QUOTATIONS -->
+        <div id="co-tab-quotations" class="hidden">
+            <div class="card">
+                <div class="card-title">6. Saved Quotations</div>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Quote ID</th>
+                                <th>Customer</th>
+                                <th>Project</th>
+                                <th>Material (RM)</th>
+                                <th>Labour (RM)</th>
+                                <th>Total (RM)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="co-quotes-tbody"></tbody>
+                    </table>
+                </div>
+                <button class="btn btn-solid btn-full" onclick="coExportSelectedPdf()">Export PDF</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer class="app-footer">
+    <span>RenoSmart &bull; Intelligent Home Renovation Cost Estimation System (BAXU 3113 - UTeM)</span>
+    <button class="btn btn-primary" style="padding: 4px 10px; font-size: 11px;" onclick="resetDemoDatabase()">Reset Demo Database</button>
+</footer>
+
+<script>
+    // ==================== DATABASE STATE (Mirrors renosmart_db) ====================
+    const STORAGE_KEY = "renosmart_db_v1";
+
+    const DEFAULT_DB = {
+        users: [
+            { userId: 1, fullName: "Demo Homeowner", email: "home@demo.test", passwordHash: "123456", role: "HOMEOWNER" },
+            { userId: 2, fullName: "Demo Contractor", email: "staff@demo.test", passwordHash: "123456", role: "CONTRACTOR" }
+        ],
+        customers: [
+            { customerId: 1, contractorId: 2, customerName: "Sample Client", phone: "012-3456789", email: "client@demo.test", address: "Durian Tunggal, Melaka" }
+        ],
+        services: [
+            { serviceId: 1, serviceName: "Wall Painting", serviceType: "PAINTING", labourRatePerSqm: 4.00 },
+            { serviceId: 2, serviceName: "Floor Tiling", serviceType: "TILING", labourRatePerSqm: 12.00 }
+        ],
+        materials: [
+            { materialId: 1, category: "WALL_PAINT", materialName: "Premium Silk Paint", unitPrice: 25.00, coverageRate: 10.00, tileAreaSqm: 0.0, wastagePercent: 0.0 },
+            { materialId: 2, category: "WALL_PAINT", materialName: "Standard B", unitPrice: 20.00, coverageRate: 10.00, tileAreaSqm: 0.0, wastagePercent: 0.0 },
+            { materialId: 3, category: "WALL_PAINT", materialName: "Eco Mate Paint", unitPrice: 18.00, coverageRate: 9.00, tileAreaSqm: 0.0, wastagePercent: 0.0 },
+            { materialId: 4, category: "FLOOR_TILE", materialName: "Porcelain Glossy 60x60cm", unitPrice: 9.50, coverageRate: 0.0, tileAreaSqm: 0.3600, wastagePercent: 10.0 },
+            { materialId: 5, category: "FLOOR_TILE", materialName: "Ceramic Classic 30x30cm", unitPrice: 3.20, coverageRate: 0.0, tileAreaSqm: 0.0900, wastagePercent: 10.0 }
+        ],
+        projects: [
+            { projectId: 1, userId: 1, customerId: null, projectName: "Living room", budget: 450.00, status: "Draft" },
+            { projectId: 2, userId: 2, customerId: 1, projectName: "Living room", budget: 450.00, status: "Draft" }
+        ],
+        rooms: [
+            { roomId: 1, projectId: 1, roomName: "Living room", lengthM: 5.0, widthM: 4.0, heightM: 3.0, doorAreaSqm: 0.0, windowAreaSqm: 0.0 },
+            { roomId: 2, projectId: 2, roomName: "Living room", lengthM: 5.0, widthM: 4.0, heightM: 3.0, doorAreaSqm: 0.0, windowAreaSqm: 0.0 }
+        ],
+        quotations: []
+    };
+
+    function loadDB() {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) {
+            saveDB(JSON.parse(JSON.stringify(DEFAULT_DB)));
+            return JSON.parse(JSON.stringify(DEFAULT_DB));
+        }
+        return JSON.parse(raw);
+    }
+
+    function saveDB(db) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
+    }
+
+    function resetDemoDatabase() {
+        localStorage.removeItem(STORAGE_KEY);
+        loadDB();
+        alert("Demo database reset to initial state.");
+        logout();
+    }
+
+    // ==================== POLYMORPHIC CALCULATION & RECOMMENDATION ENGINE ====================
+    function evaluateService(serviceType, room, material, coats) {
+        const db = loadDB();
+        const svcMeta = db.services.find(s => s.serviceType === serviceType);
+        const labourRate = svcMeta ? svcMeta.labourRatePerSqm : (serviceType === "PAINTING" ? 4.0 : 12.0);
+
+        let netArea = 0;
+        let quantity = 0;
+        let unit = "";
+        let layersOrCoats = 1;
+
+        if (serviceType === "PAINTING") {
+            layersOrCoats = Math.max(1, coats);
+            const grossWall = 2.0 * (room.lengthM + room.widthM) * room.heightM;
+            netArea = Math.max(0.0, grossWall - room.doorAreaSqm - room.windowAreaSqm);
+            quantity = Math.ceil((netArea * layersOrCoats) / material.coverageRate);
+            unit = "L";
+        } else {
+            netArea = Math.max(0.0, room.lengthM * room.widthM);
+            const baseTiles = netArea / material.tileAreaSqm;
+            quantity = Math.ceil(baseTiles * (1.0 + material.wastagePercent / 100.0));
+            unit = "tiles";
+        }
+
+        const materialCost = quantity * material.unitPrice;
+        const labourCost = netArea * labourRate;
+        const totalCost = materialCost + labourCost;
+
+        return {
+            serviceId: svcMeta ? svcMeta.serviceId : 1,
+            serviceType,
+            serviceName: serviceType === "PAINTING" ? "Wall Painting" : "Floor Tiling",
+            room,
+            material,
+            labourRatePerSqm: labourRate,
+            layersOrCoats,
+            netArea,
+            quantity,
+            unit,
+            materialCost,
+            labourCost,
+            totalCost
+        };
+    }
+
+    function findAffordableAlternatives(currentCalc, budget) {
+        const db = loadDB();
+        const candidates = db.materials.filter(
+            m => m.category === currentCalc.material.category && m.materialId !== currentCalc.material.materialId
+        );
+
+        const options = [];
+        for (const cand of candidates) {
+            const sim = evaluateService(currentCalc.serviceType, currentCalc.room, cand, currentCalc.layersOrCoats);
+            if (sim.totalCost <= budget) {
+                options.push({
+                    material: cand,
+                    estimatedTotal: sim.totalCost,
+                    savings: currentCalc.totalCost - sim.totalCost,
+                    remainingBudget: budget - sim.totalCost
+                });
+            }
+        }
+        options.sort((a, b) => a.estimatedTotal - b.estimatedTotal);
+        return options;
+    }
+
+    // ==================== CHART RENDERER (Mirrors JFreeChart ChartService) ====================
+    function renderCharts(pieCanvasId, barCanvasId, materialCost, labourCost, estimatedTotal, budget) {
+        // 1. Pie Chart
+        const pieCanvas = document.getElementById(pieCanvasId);
+        const pCtx = pieCanvas.getContext("2d");
+        pCtx.clearRect(0, 0, pieCanvas.width, pieCanvas.height);
+
+        const total = materialCost + labourCost;
+        if (total > 0) {
+            const cx = 115, cy = 110, r = 78;
+            const matAngle = (materialCost / total) * 2 * Math.PI;
+
+            pCtx.beginPath();
+            pCtx.moveTo(cx, cy);
+            pCtx.arc(cx, cy, r, -Math.PI / 2, -Math.PI / 2 + matAngle);
+            pCtx.closePath();
+            pCtx.fillStyle = "#1f4e3d";
+            pCtx.fill();
+
+            pCtx.beginPath();
+            pCtx.moveTo(cx, cy);
+            pCtx.arc(cx, cy, r, -Math.PI / 2 + matAngle, -Math.PI / 2 + 2 * Math.PI);
+            pCtx.closePath();
+            pCtx.fillStyle = "#66a182";
+            pCtx.fill();
+
+            // Legend
+            pCtx.fillStyle = "#1f4e3d";
+            pCtx.fillRect(215, 72, 14, 14);
+            pCtx.fillStyle = "#1c2621";
+            pCtx.font = "12px Segoe UI";
+            pCtx.fillText(`Material`, 235, 83);
+            pCtx.fillText(`RM ${materialCost.toFixed(2)}`, 235, 98);
+
+            pCtx.fillStyle = "#66a182";
+            pCtx.fillRect(215, 122, 14, 14);
+            pCtx.fillStyle = "#1c2621";
+            pCtx.fillText(`Labour`, 235, 133);
+            pCtx.fillText(`RM ${labourCost.toFixed(2)}`, 235, 148);
+        }
+
+        // 2. Bar Chart
+        const barCanvas = document.getElementById(barCanvasId);
+        const bCtx = barCanvas.getContext("2d");
+        bCtx.clearRect(0, 0, barCanvas.width, barCanvas.height);
+
+        const maxVal = Math.max(budget, estimatedTotal, 10) * 1.18;
+        const chartBottom = 182;
+        const chartTop = 26;
+        const chartHeight = chartBottom - chartTop;
+
+        // Axes & Grid
+        bCtx.strokeStyle = "#dce2de";
+        bCtx.lineWidth = 1;
+        for (let i = 0; i <= 4; i++) {
+            const y = chartBottom - (chartHeight * i) / 4;
+            bCtx.beginPath();
+            bCtx.moveTo(62, y);
+            bCtx.lineTo(350, y);
+            bCtx.stroke();
+
+            bCtx.fillStyle = "#4f6158";
+            bCtx.font = "11px Segoe UI";
+            bCtx.fillText(`RM ${Math.round((maxVal * i) / 4)}`, 8, y + 4);
+        }
+
+        const budgetH = (budget / maxVal) * chartHeight;
+        const estH = (estimatedTotal / maxVal) * chartHeight;
+
+        // Target Budget Bar
+        bCtx.fillStyle = "#1f4e3d";
+        bCtx.fillRect(105, chartBottom - budgetH, 68, budgetH);
+        bCtx.fillStyle = "#1c2621";
+        bCtx.font = "bold 12px Segoe UI";
+        bCtx.fillText(`RM ${budget.toFixed(2)}`, 103, chartBottom - budgetH - 6);
+        bCtx.font = "12px Segoe UI";
+        bCtx.fillText("Target Budget", 101, 202);
+
+        // Estimated Cost Bar (Red if over budget, green if within)
+        bCtx.fillStyle = estimatedTotal > budget ? "#b9382c" : "#22784a";
+        bCtx.fillRect(225, chartBottom - estH, 68, estH);
+        bCtx.fillStyle = "#1c2621";
+        bCtx.font = "bold 12px Segoe UI";
+        bCtx.fillText(`RM ${estimatedTotal.toFixed(2)}`, 223, chartBottom - estH - 6);
+        bCtx.font = "12px Segoe UI";
+        bCtx.fillText("Estimated Cost", 219, 202);
+    }
+
+    // ==================== REAL PDF GENERATOR (Mirrors Apache PDFBox PdfExportService) ====================
+    function downloadPdfDocument(filename, linesSpec) {
+        const esc = (str) => String(str).replace(/\\/g, "\\\\").replace(/\(/g, "\\(").replace(/\)/g, "\\)");
+        let ops = [];
+
+        // Forest green banner
+        ops.push("0.122 0.306 0.239 rg");
+        ops.push("50 770 495 42 re f");
+        ops.push("1 1 1 rg");
+        ops.push(`BT /F2 16 Tf 62 786 Td (${esc(linesSpec.bannerTitle)}) Tj ET`);
+        ops.push("0 0 0 rg");
+
+        for (const item of linesSpec.items) {
+            if (item.divider) {
+                ops.push("0.75 0.80 0.77 RG");
+                ops.push(`50 ${item.y} m 545 ${item.y} l S`);
+            } else {
+                const fontRef = item.bold ? "/F2" : "/F1";
+                ops.push(`BT ${fontRef} ${item.size || 10.5} Tf ${item.x} ${item.y} Td (${esc(item.text)}) Tj ET`);
+            }
+        }
+
+        const streamContent = ops.join("\n");
+        const objects = [
+            "1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n",
+            "2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n",
+            "3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>\nendobj\n",
+            "4 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>\nendobj\n",
+            "5 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>\nendobj\n",
+            `6 0 obj\n<< /Length ${streamContent.length} >>\nstream\n${streamContent}\nendstream\nendobj\n`
+        ];
+
+        let pdf = "%PDF-1.4\n";
+        const offsets = [0];
+        for (const obj of objects) {
+            offsets.push(pdf.length);
+            pdf += obj;
+        }
+
+        const xrefStart = pdf.length;
+        pdf += `xref\n0 ${objects.length + 1}\n`;
+        pdf += "0000000000 65535 f \n";
+        for (let i = 1; i <= objects.length; i++) {
+            pdf += `${String(offsets[i]).padStart(10, "0")} 00000 n \n`;
+        }
+        pdf += `trailer\n<< /Size ${objects.length + 1} /Root 1 0 R >>\nstartxref\n${xrefStart}\n%%EOF`;
+
+        const blob = new Blob([pdf], { type: "application/pdf" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+    }
+
+    // ==================== AUTHENTICATION ====================
+    let currentUser = null;
+
+    function handleRolePreset() {
+        const role = document.getElementById("login-role").value;
+        document.getElementById("login-email").value = role === "CONTRACTOR" ? "staff@demo.test" : "home@demo.test";
+        document.getElementById("login-password").value = "123456";
+    }
+
+    function attemptLogin() {
+        const email = document.getElementById("login-email").value.trim().toLowerCase();
+        const password = document.getElementById
